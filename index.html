@@ -8,7 +8,8 @@
   <meta name="keywords" content="挪啦,Nuola,短信关键词提醒,短信警报,违停短信提醒,Android 短信提醒,关键词警报">
   <meta name="author" content="南京爱词易科技有限公司">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#1769e0">
+  <meta name="theme-color" content="#E8563F">
+  <link rel="icon" type="image/png" href="images/icon.png">
   <link rel="canonical" href="https://nuola.tech/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -16,6 +17,7 @@
   <meta property="og:title" content="挪啦 Nuola - 短信关键词警报提醒 App">
   <meta property="og:description" content="自定义短信关键词或电话号码，匹配短信到达时即刻触发持续警报和全屏弹窗，直到手动关闭。">
   <meta property="og:url" content="https://nuola.tech/">
+  <meta property="og:image" content="https://nuola.tech/images/icon.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,6 +33,7 @@
     "downloadUrl": "https://m.malink.cn/s/Ebyqiu",
     "installUrl": "https://m.malink.cn/s/Ebyqiu",
     "inLanguage": "zh-CN",
+    "image": "https://nuola.tech/images/icon.png",
     "brand": {
       "@type": "Brand",
       "name": "挪啦 Nuola"
@@ -56,16 +59,16 @@
   </script>
   <style>
     :root {
-      --brand: #1769e0;
-      --brand-dark: #0d4fac;
-      --brand-light: #eaf2ff;
-      --text: #172033;
-      --muted: #5c687c;
-      --line: #e4e9f1;
-      --surface: #f5f7fa;
+      --brand: #E8563F;
+      --brand-dark: #C73E2A;
+      --brand-light: #FDECEA;
+      --text: #2D1B16;
+      --muted: #8A736C;
+      --line: #F0DDD8;
+      --surface: #FFF5F2;
       --white: #ffffff;
       --radius: 18px;
-      --shadow: 0 16px 44px rgba(23, 54, 102, 0.09);
+      --shadow: 0 16px 44px rgba(200, 62, 42, 0.09);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -80,7 +83,7 @@
     }
     a { color: var(--brand); text-decoration: none; }
     a:hover { color: var(--brand-dark); }
-    a:focus-visible { outline: 3px solid rgba(23, 105, 224, 0.35); outline-offset: 4px; }
+    a:focus-visible { outline: 3px solid rgba(232, 86, 63, 0.35); outline-offset: 4px; }
     .skip-link {
       position: absolute;
       top: -80px;
@@ -102,22 +105,20 @@
       width: 38px;
       height: 38px;
       place-items: center;
-      color: var(--white);
-      background: var(--brand);
       border-radius: 11px;
-      font-size: 20px;
-      line-height: 1;
+      overflow: hidden;
     }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
     .brand small { color: var(--muted); font-size: 13px; font-weight: 600; }
     .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
-    .nav a { color: #354159; }
+    .nav a { color: #6B4A3E; }
     .nav a:hover { color: var(--brand); }
-    .hero { padding: 78px 0 70px; background: linear-gradient(180deg, #f7faff 0%, #ffffff 100%); }
+    .hero { padding: 78px 0 70px; background: linear-gradient(180deg, #FFF8F5 0%, #ffffff 100%); }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 64px; }
     .eyebrow { display: inline-block; margin: 0 0 18px; padding: 5px 12px; color: var(--brand-dark); background: var(--brand-light); border-radius: 999px; font-size: 14px; font-weight: 700; }
     h1 { margin: 0 0 20px; font-size: clamp(36px, 5vw, 56px); line-height: 1.18; letter-spacing: -1.5px; }
     h1 span { display: block; margin-top: 10px; color: var(--brand); font-size: 0.58em; letter-spacing: -0.5px; }
-    .definition { margin: 0; color: #3d4960; font-size: 18px; line-height: 1.9; }
+    .definition { margin: 0; color: #6B4A3E; font-size: 18px; line-height: 1.9; }
     .definition strong { color: var(--text); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .button {
@@ -131,20 +132,13 @@
       font-weight: 700;
       line-height: 1.4;
     }
-    .button-primary { color: var(--white); background: var(--brand); box-shadow: 0 8px 20px rgba(23, 105, 224, 0.2); }
+    .button-primary { color: var(--white); background: var(--brand); box-shadow: 0 8px 20px rgba(232, 86, 63, 0.2); }
     .button-primary:hover { color: var(--white); background: var(--brand-dark); }
     .button-secondary { color: var(--brand); background: var(--white); }
     .button-secondary:hover { background: var(--brand-light); }
     .hero-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
-    .alert-demo { padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
-    .demo-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 22px; color: var(--muted); font-size: 13px; }
-    .demo-status { color: var(--brand); font-weight: 700; }
-    .demo-icon { display: grid; width: 58px; height: 58px; margin-bottom: 18px; place-items: center; color: var(--white); background: var(--brand); border-radius: 16px; font-size: 28px; font-weight: 800; }
-    .alert-demo h2 { margin: 0 0 8px; font-size: 23px; line-height: 1.4; }
-    .alert-demo p { margin: 0; color: var(--muted); }
-    .demo-keyword { margin-top: 22px; padding: 15px; background: var(--surface); border-radius: 12px; }
-    .demo-keyword span { display: block; color: var(--muted); font-size: 12px; }
-    .demo-keyword strong { color: var(--brand-dark); }
+    .hero-phone { text-align: center; }
+    .hero-phone img { max-width: 280px; width: 100%; border-radius: 24px; box-shadow: var(--shadow); }
     .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 48px; overflow: hidden; background: var(--line); border: 1px solid var(--line); border-radius: 14px; }
     .fact { padding: 18px 22px; background: var(--white); }
     .fact dt { color: var(--muted); font-size: 13px; }
@@ -155,35 +149,39 @@
     .section-kicker { margin: 0 0 6px; color: var(--brand); font-size: 14px; font-weight: 750; }
     .section-heading h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); line-height: 1.35; }
     .section-heading p { margin: 0; color: var(--muted); }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
+    .screenshot-card { text-align: center; }
+    .screenshot-card img { width: 100%; max-width: 300px; border-radius: 20px; box-shadow: var(--shadow); }
+    .screenshot-card figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; font-weight: 600; }
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
     .feature-card { padding: 26px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
     .feature-number { display: inline-block; margin-bottom: 15px; color: var(--brand); font-size: 14px; font-weight: 800; }
     .feature-card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.5; }
     .feature-card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 36px 0 0; padding: 28px; color: var(--white); background: #142b50; border-radius: var(--radius); list-style: none; counter-reset: step; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 36px 0 0; padding: 28px; color: var(--white); background: #8B2E1F; border-radius: var(--radius); list-style: none; counter-reset: step; }
     .steps li { position: relative; padding-left: 42px; counter-increment: step; }
-    .steps li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; width: 28px; height: 28px; place-items: center; color: #142b50; background: #bcd4ff; border-radius: 50%; font-weight: 800; line-height: 1; }
+    .steps li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; width: 28px; height: 28px; place-items: center; color: #8B2E1F; background: #FFD5CC; border-radius: 50%; font-weight: 800; line-height: 1; }
     .steps strong { display: block; margin-bottom: 4px; }
-    .steps span { color: #c9d6ea; font-size: 14px; }
+    .steps span { color: #F5C4B8; font-size: 14px; }
     .scenario-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
     .scenario-card { padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
     .scenario-card h3 { margin: 0 0 10px; font-size: 21px; }
     .scenario-card p { margin: 0; color: var(--muted); }
     .scenario-tag { display: inline-block; margin-bottom: 14px; padding: 3px 10px; color: var(--brand-dark); background: var(--brand-light); border-radius: 6px; font-size: 13px; font-weight: 700; }
-    .download-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 40px; background: var(--brand-light); border: 1px solid #d5e5ff; border-radius: 24px; }
+    .download-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 40px; background: var(--brand-light); border: 1px solid #F5C4B8; border-radius: 24px; }
     .download-panel h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 38px); line-height: 1.35; }
-    .download-panel p { margin: 0; color: #40536f; }
+    .download-panel p { margin: 0; color: #7A4A3E; }
     .download-meta { margin-top: 16px !important; font-size: 14px; }
     .stores { margin: 26px 0 0; }
     .stores h3 { margin: 0 0 12px; font-size: 16px; }
     .store-list { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .store-list li { padding: 5px 12px; color: #42516a; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+    .store-list li { padding: 5px 12px; color: #7A4A3E; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
     .faq-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
     .faq-list li { padding: 20px 24px; border: 1px solid var(--line); border-radius: 13px; }
     .faq-list h3 { margin: 0 0 6px; font-size: 18px; }
     .faq-list p { margin: 0; color: var(--muted); }
     .faq-more { margin-top: 24px; }
-    .site-footer { padding: 30px 0; color: var(--muted); background: #f7f8fa; border-top: 1px solid var(--line); font-size: 14px; }
+    .site-footer { padding: 30px 0; color: var(--muted); background: #FFF8F6; border-top: 1px solid var(--line); font-size: 14px; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .footer-inner p { margin: 0; }
     .footer-links { display: flex; gap: 18px; }
@@ -191,6 +189,7 @@
     @media (max-width: 900px) {
       .hero-grid { gap: 36px; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .screenshot-grid { grid-template-columns: repeat(2, 1fr); }
       .download-panel { grid-template-columns: 1fr; gap: 24px; }
       .download-panel .button { justify-self: start; }
     }
@@ -200,10 +199,10 @@
       .nav { width: 100%; justify-content: space-between; gap: 12px; }
       .hero { padding: 46px 0 44px; }
       .hero-grid { grid-template-columns: 1fr; }
-      .alert-demo { max-width: 460px; }
+      .hero-phone img { max-width: 240px; }
       .quick-facts { grid-template-columns: 1fr; }
       section { padding: 52px 0; }
-      .feature-grid, .scenario-grid, .steps { grid-template-columns: 1fr; }
+      .feature-grid, .scenario-grid, .steps, .screenshot-grid { grid-template-columns: 1fr; }
       .steps { padding: 24px; }
       .download-panel { padding: 26px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
@@ -218,10 +217,11 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="挪啦 Nuola 首页">
-        <span class="brand-mark" aria-hidden="true">挪</span>
+        <span class="brand-mark" aria-hidden="true"><img src="images/icon.png" alt="挪啦图标" width="38" height="38"></span>
         <span>挪啦 <small>Nuola</small></span>
       </a>
       <nav class="nav" aria-label="主导航">
+        <a href="#screenshots">产品截图</a>
         <a href="#features">核心功能</a>
         <a href="#scenarios">使用场景</a>
         <a href="#download">下载</a>
@@ -244,13 +244,9 @@
             </div>
             <p class="hero-note">开发者：南京爱词易科技有限公司 · 包名：com.nuocher.app</p>
           </div>
-          <aside class="alert-demo" aria-label="挪啦违停短信警报示意">
-            <div class="demo-top"><span>挪啦短信警报</span><span class="demo-status">关键词已匹配</span></div>
-            <div class="demo-icon" aria-hidden="true">!</div>
-            <h2>违停预警提醒</h2>
-            <p>匹配短信到达，持续铃声与全屏弹窗同步提醒，手动操作后关闭。</p>
-            <div class="demo-keyword"><span>命中内置预警关键词</span><strong>违停 · 交警通知</strong></div>
-          </aside>
+          <div class="hero-phone">
+            <img src="images/screenshot-alert.jpg" alt="挪啦重要短信提醒界面：全屏弹窗显示违停预警短信内容，底部有关闭警报按钮" loading="lazy">
+          </div>
         </div>
         <dl class="quick-facts" aria-label="挪啦产品信息">
           <div class="fact"><dt>运行平台</dt><dd>Android</dd></div>
@@ -260,12 +256,42 @@
       </div>
     </section>
 
+    <section id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">产品截图</p>
+          <h2 id="screenshots-title">挪啦界面一览</h2>
+          <p>简洁直观的操作界面，让短信关键词提醒设置一目了然。</p>
+        </div>
+        <ul class="screenshot-grid">
+          <li class="screenshot-card">
+            <figure>
+              <img src="images/screenshot-home.jpg" alt="挪啦首页监测界面：显示监测状态已启动、使用帮助入口和最近提醒记录" loading="lazy">
+              <figcaption>首页监测 · 实时状态与提醒记录</figcaption>
+            </figure>
+          </li>
+          <li class="screenshot-card">
+            <figure>
+              <img src="images/screenshot-keywords.jpg" alt="挪啦关键词和号码管理界面：支持添加发件人号码和自定义关键词" loading="lazy">
+              <figcaption>关键词管理 · 自定义匹配规则</figcaption>
+            </figure>
+          </li>
+          <li class="screenshot-card">
+            <figure>
+              <img src="images/screenshot-settings.jpg" alt="挪啦设置页：支持免打扰时间段、自定义铃声等个性化设置" loading="lazy">
+              <figcaption>设置页 · 免打扰与铃声设置</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section id="features" class="section-alt" aria-labelledby="features-title">
       <div class="container">
         <div class="section-heading">
           <p class="section-kicker">核心功能</p>
           <h2 id="features-title">挪啦让关键短信从普通通知变成持续警报</h2>
-          <p>挪啦围绕“精准匹配、持续提醒、按需设置”设计，减少因未看到普通短信通知而错过重要事项的情况。</p>
+          <p>挪啦围绕"精准匹配、持续提醒、按需设置"设计，减少因未看到普通短信通知而错过重要事项的情况。</p>
         </div>
         <ul class="feature-grid">
           <li class="feature-card">
